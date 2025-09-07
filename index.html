@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Piket - Klinik Nabilah Pulungan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-pink: #ffb7c5;
+            --light-pink: #fff0f3;
+            --dark-pink: #e75480;
+            --sakura-pink: #ffdfe9;
+            --islamic-green: #009966;
+            --text-color: #333;
+            --light-text: #666;
+            --highlight: #ff6b93;
+            --today-highlight: #ff3366;
+            --gold: #ffd700;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-pink);
+            color: var(--text-color);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath fill='%23ffb7c5' fill-opacity='0.2' d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z'%3E%3C/path%3E%3C/svg%3E");
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before, header::after {
+            content: "❀";
+            position: absolute;
+            top: 10px;
+            font-size: 24px;
+            opacity: 0.7;
+        }
+        
+        header::before {
+            left: 20px;
+        }
+        
+        header::after {
+            right: 20px;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .date-display {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            background-color: var(--sakura-pink);
+            padding: 15px;
+            border-radius: 15px;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .current-time, .current-week {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .week-selector {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .week-btn {
+            background-color: var(--primary-pink);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .week-btn:hover {
+            background-color: var(--dark-pink);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .week-btn.active {
+            background-color: var(--dark-pink);
+            color: white;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .schedule-container {
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #ffe5ec;
+        }
+        
+        th {
+            background-color: var(--primary-pink);
+            color: white;
+            font-weight: 500;
+            position: relative;
+        }
+        
+        tr:nth-child(even) {
+            background-color: var(--light-pink);
+        }
+        
+        tr:hover {
+            background-color: rgba(255, 183, 197, 0.2);
+        }
+        
+        .today-cell {
+            background-color: rgba(255, 51, 102, 0.15) !important;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .today-cell::after {
+            content: "";
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 0.7rem;
+            color: var(--today-highlight);
+            background: rgba(255, 255, 255, 0.7);
+            padding: 2px 5px;
+            border-radius: 10px;
+        }
+        
+        .current-week-table {
+            animation: fadeIn 0.5s ease;
+            border: 2px solid var(--dark-pink);
+        }
+        
+        .therapist-section {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: var(--sakura-pink);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .therapist-section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--dark-pink);
+            position: relative;
+        }
+        
+        .therapist-section h2::before, .therapist-section h2::after {
+            content: "✿";
+            margin: 0 10px;
+            color: var(--dark-pink);
+        }
+        
+        .therapist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .therapist-card {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .therapist-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .therapist-name {
+            font-weight: bold;
+            color: var(--dark-pink);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .therapist-contact {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .therapist-contact a {
+            color: var(--islamic-green);
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+        
+        .therapist-contact a:hover {
+            color: var(--dark-pink);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+        
+        .sakura-fall {
+            position: fixed;
+            top: -50px;
+            width: 30px;
+            height: 30px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffb7c5' d='M12,18c0,0,7-4,7-10c0-3-2-5-5-5c-1,0-2,0-2,1c0-1-1-1-2-1c-3,0-5,2-5,5C5,14,12,18,12,18z'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            z-index: -1;
+            animation: fall linear forwards;
+            opacity: 0.7;
+        }
+        
+        .lantern {
+            position: fixed;
+            width: 40px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--primary-pink), var(--dark-pink));
+            border-radius: 15px 15px 5px 5px;
+            box-shadow: 0 0 20px rgba(231, 84, 128, 0.5);
+            z-index: -1;
+            animation: swing 5s infinite ease-in-out;
+        }
+        
+        .lantern::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 10px;
+            background-color: var(--gold);
+            border-radius: 0 0 3px 3px;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes swing {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @media (max-width: 768px) {
+            .date-display {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            th, td {
+                padding: 8px 5px;
+                font-size: 0.9rem;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .therapist-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .islamic-decoration {
+            text-align: center;
+            margin: 10px 0;
+            color: var(--islamic-green);
+            font-size: 1.2rem;
+            animation: float 3s infinite ease-in-out;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-text {
+            font-size: 0.9rem;
+            color: var(--light-text);
+            text-align: center;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Jadwal Piket Klinik Nabilah Pulungan</h1>
+            <p>Selamat Bekerja, Semoga Allah Memberkahi Aktivitas Kita</p>
+        </header>
+        
+        <div class="islamic-decoration">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+        
+        <div class="date-display">
+            <div class="current-time" id="current-time">Hari: Senin, 1 Januari 2023 | Pukul: 00:00:00</div>
+            <div class="current-week" id="current-week">Pekan Ke: 1 (Saat Ini)</div>
+        </div>
+        
+        <div class="highlight-box">
+            <i class="fas fa-info-circle"></i> Hari ini dan pekan ini ditandai dengan warna khusus
+        </div>
+        
+        <div class="week-selector">
+            <button class="week-btn active" data-week="1">Pekan 1</button>
+            <button class="week-btn" data-week="2">Pekan 2</button>
+            <button class="week-btn" data-week="3">Pekan 3</button>
+        </div>
+        
+        <div class="schedule-container">
+            <table id="schedule-table">
+                <!-- Schedule will be generated by JavaScript -->
+            </table>
+        </div>
+        
+        <div class="info-text">
+            <i class="fas fa-sync-alt"></i> Geser tabel ke samping untuk melihat jadwal lengkap
+        </div>
+        
+        <div class="therapist-section">
+            <h2>Informasi Terapis</h2>
+            <div class="therapist-grid" id="therapist-grid">
+                <!-- Therapist info will be generated by JavaScript -->
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 Klinik Nabilah Pulungan | Dibuat dengan ❤️ untuk tim yang luar biasa</p>
+        </footer>
+    </div>
+
+    <script>
+        // Data jadwal piket (hanya 3 pekan)
+        const scheduleData = {
+            1: {
+                days: ["senin", "selasa", "rabu", "kamis", "jumat", "sabtu", "ahad"],
+                pagi: [
+                    ["rina", "riska"],
+                    ["rina", "aisyah"],
+                    ["rina", "desva"],
+                    ["linda", "aisyah"],
+                    ["rapat", "rapat"],
+                    ["linda", "riska"],
+                    ["linda", "riska"]
+                ],
+                malam: [
+                    ["linda", "desva"],
+                    ["linda", "riska"],
+                    ["aisyah", "riska"],
+                    ["desva", "rina"],
+                    ["rapat", "rapat"],
+                    ["desva", "rina"],
+                    ["aisyah", "desva"]
+                ]
+            },
+            2: {
+                days: ["senin", "selasa", "rabu", "kamis", "jumat", "sabtu", "ahad"],
+                pagi: [
+                    ["rina", "riska"],
+                    ["rina", "aisyah"],
+                    ["rina", "aisyah"],
+                    ["linda", "desva"],
+                    ["rapat", "rapat"],
+                    ["linda", "riska"],
+                    ["linda", "riska"]
+                ],
+                malam: [
+                    ["linda", "desva"],
+                    ["linda", "riska"],
+                    ["desva", "riska"],
+                    ["aisyah", "rina"],
+                    ["rapat", "rapat"],
+                    ["desva", "rina"],
+                    ["aisyah", "desva"]
+                ]
+            },
+            3: {
+                days: ["senin", "selasa", "rabu", "kamis", "jumat", "sabtu", "ahad"],
+                pagi: [
+                    ["rina", "riska"],
+                    ["rina", "aisyah"],
+                    ["desva", "aisyah"],
+                    ["desva", "aisyah"],
+                    ["rapat", "rapat"],
+                    ["linda", "riska"],
+                    ["linda", "riska"]
+                ],
+                malam: [
+                    ["linda", "desva"],
+                    ["linda", "riska"],
+                    ["rina", "riska"],
+                    ["linda", "rina"],
+                    ["rapat", "rapat"],
+                    ["desva", "rina"],
+                    ["aisyah", "desva"]
+                ]
+            }
+        };
+
+        // Data terapis
+        const therapists = {
+            "rina": {
+                name: "Rina",
+                address: "Jl. Merpati No. 12, Medan",
+                instagram: "@rina_terapis",
+                whatsapp: "+628123456789"
+            },
+            "riska": {
+                name: "Riska",
+                address: "Jl. Anggrek No. 45, Medan",
+                instagram: "@riska_terapi",
+                whatsapp: "+628987654321"
+            },
+            "aisyah": {
+                name: "Aisyah",
+                address: "Jl. Mawar No. 23, Medan",
+                instagram: "@aisyah_terapis",
+                whatsapp: "+628567891234"
+            },
+            "linda": {
+                name: "Linda",
+                address: "Jl. Melati No. 56, Medan",
+                instagram: "@linda_terapi",
+                whatsapp: "+628432198765"
+            },
+            "desva": {
+                name: "Desva",
+                address: "Jl. Kenanga No. 78, Medan",
+                instagram: "@desva_terapi",
+                whatsapp: "+628876543219"
+            }
+        };
+
+        // Fungsi untuk membuat efek sakura jatuh
+        function createSakura() {
+            const sakura = document.createElement('div');
+            sakura.classList.add('sakura-fall');
+            
+            // Posisi acak
+            sakura.style.left = Math.random() * 100 + 'vw';
+            
+            // Ukuran acak
+            const size = Math.random() * 20 + 15;
+            sakura.style.width = size + 'px';
+            sakura.style.height = size + 'px';
+            
+            // Kecepatan acak
+            const duration = Math.random() * 5 + 5;
+            sakura.style.animationDuration = duration + 's';
+            
+            document.body.appendChild(sakura);
+            
+            // Hapus elemen setelah animasi selesai
+            setTimeout(() => {
+                sakura.remove();
+            }, duration * 1000);
+        }
+        
+        // Fungsi untuk membuat lentera
+        function createLantern() {
+            const lantern = document.createElement('div');
+            lantern.classList.add('lantern');
+            
+            // Posisi acak di sisi kiri atau kanan
+            const side = Math.random() > 0.5 ? 'left' : 'right';
+            lantern.style[side] = Math.random() * 20 + 5 + 'px';
+            lantern.style.top = Math.random() * 50 + 10 + 'vh';
+            
+            // Animasi acak
+            const delay = Math.random() * 5;
+            lantern.style.animationDelay = delay + 's';
+            
+            document.body.appendChild(lantern);
+        }
+        
+        // Buat efek sakura setiap 300ms
+        setInterval(createSakura, 300);
+        
+        // Buat beberapa lentera
+        for (let i = 0; i < 5; i++) {
+            createLantern();
+        }
+        
+        // Fungsi untuk memperbarui waktu dan tanggal
+        function updateDateTime() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString('id-ID', options);
+            const timeString = now.toLocaleTimeString('id-ID');
+            
+            document.getElementById('current-time').textContent = `Hari: ${dateString} | Pukul: ${timeString}`;
+        }
+        
+        // Fungsi untuk menentukan pekan saat ini (disederhanakan)
+        function getCurrentWeek() {
+            // Dalam implementasi nyata, ini akan berdasarkan tanggal
+            // Untuk demo, kita asumsikan pekan 1 adalah pekan saat ini
+            return 1;
+        }
+        
+        // Fungsi untuk menampilkan jadwal berdasarkan pekan
+        function renderSchedule(weekNumber) {
+            const table = document.getElementById('schedule-table');
+            table.innerHTML = '';
+            table.className = '';
+            
+            const weekData = scheduleData[weekNumber];
+            const currentWeek = getCurrentWeek();
+            
+            if (weekNumber == currentWeek) {
+                table.classList.add('current-week-table');
+            }
+            
+            // Buat header tabel
+            let headerRow = document.createElement('tr');
+            let timeHeader = document.createElement('th');
+            timeHeader.textContent = 'Waktu/Hari';
+            headerRow.appendChild(timeHeader);
+            
+            weekData.days.forEach(day => {
+                let th = document.createElement('th');
+                th.textContent = day.charAt(0).toUpperCase() + day.slice(1);
+                
+                // Cek jika hari ini
+                const now = new Date();
+                const dayIndex = now.getDay(); // 0 = Minggu, 1 = Senin, dll.
+                // Sesuaikan dengan indeks hari kita (senin = 0)
+                let adjustedDayIndex = dayIndex - 1;
+                if (adjustedDayIndex < 0) adjustedDayIndex = 6; // Ahad/Minggu
+                
+                if (weekData.days[adjustedDayIndex] === day && weekNumber === currentWeek) {
+                    th.classList.add('today-cell');
+                }
+                headerRow.appendChild(th);
+            });
+            
+            table.appendChild(headerRow);
+            
+            // Baris untuk shift pagi
+            let pagiRow = document.createElement('tr');
+            let pagiTime = document.createElement('td');
+            pagiTime.textContent = 'Terapis';
+            pagiTime.rowSpan = 2;
+            pagiRow.appendChild(pagiTime);
+            
+            weekData.pagi.forEach((staff, index) => {
+                let td = document.createElement('td');
+                staff.forEach(person => {
+                    let div = document.createElement('div');
+                    div.textContent = person;
+                    td.appendChild(div);
+                });
+                
+                // Cek jika hari ini
+                const now = new Date();
+                const dayIndex = now.getDay();
+                let adjustedDayIndex = dayIndex - 1;
+                if (adjustedDayIndex < 0) adjustedDayIndex = 6;
+                
+                if (index === adjustedDayIndex && weekNumber === currentWeek) {
+                    td.classList.add('today-cell');
+                }
+                
+                pagiRow.appendChild(td);
+            });
+            
+            table.appendChild(pagiRow);
+            
+            // Baris untuk shift malam
+            let malamRow = document.createElement('tr');
+            
+            weekData.malam.forEach((staff, index) => {
+                let td = document.createElement('td');
+                staff.forEach(person => {
+                    let div = document.createElement('div');
+                    div.textContent = person;
+                    td.appendChild(div);
+                });
+                
+                // Cek jika hari ini
+                const now = new Date();
+                const dayIndex = now.getDay();
+                let adjustedDayIndex = dayIndex - 1;
+                if (adjustedDayIndex < 0) adjustedDayIndex = 6;
+                
+                if (index === adjustedDayIndex && weekNumber === currentWeek) {
+                    td.classList.add('today-cell');
+                }
+                
+                malamRow.appendChild(td);
+            });
+            
+            table.appendChild(malamRow);
+        }
+        
+        // Fungsi untuk menampilkan informasi terapis
+        function renderTherapists() {
+            const container = document.getElementById('therapist-grid');
+            container.innerHTML = '';
+            
+            for (const [key, therapist] of Object.entries(therapists)) {
+                const card = document.createElement('div');
+                card.classList.add('therapist-card');
+                
+                card.innerHTML = `
+                    <div class="therapist-name">${therapist.name}</div>
+                    <div class="therapist-address">${therapist.address}</div>
+                    <div class="therapist-contact">
+                        <a href="https://instagram.com/${therapist.instagram}" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/${therapist.whatsapp}" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            }
+        }
+        
+        // Inisialisasi halaman
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update waktu
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+            
+            // Tampilkan pekan saat ini
+            const currentWeek = getCurrentWeek();
+            document.getElementById('current-week').textContent = `Pekan Ke: ${currentWeek} (Saat Ini)`;
+            
+            // Render jadwal untuk pekan saat ini
+            renderSchedule(currentWeek);
+            
+            // Render informasi terapis
+            renderTherapists();
+            
+            // Tambahkan event listener untuk tombol pekan
+            document.querySelectorAll('.week-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    // Hapus kelas active dari semua tombol
+                    document.querySelectorAll('.week-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // Tambahkan kelas active ke tombol yang diklik
+                    this.classList.add('active');
+                    
+                    // Render jadwal untuk pekan yang dipilih
+                    const weekNumber = parseInt(this.getAttribute('data-week'));
+                    renderSchedule(weekNumber);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
